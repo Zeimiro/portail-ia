@@ -1,0 +1,14 @@
+{
+  "name": "Portail IA – aperçu privé",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm ci",
+  "postStartCommand": "HOST=0.0.0.0 PORT=4173 npm run web > /tmp/portail-ia-web.log 2>&1 &",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "Portail IA",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}

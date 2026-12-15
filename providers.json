@@ -1,0 +1,66 @@
+[
+  {
+    "id": "claude",
+    "name": "Claude",
+    "brandName": "Anthropic",
+    "url": "https://claude.ai/new",
+    "desktopDownloadUrl": "https://claude.com/download",
+    "desktopExecutableNames": ["Claude.exe"],
+    "aliases": ["claude"]
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "brandName": "OpenAI",
+    "url": "https://chatgpt.com/",
+    "desktopDownloadUrl": "https://chatgpt.com/download/",
+    "desktopExecutableNames": ["ChatGPT.exe"],
+    "aliases": ["chatgpt", "chat gpt", "openai"]
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "brandName": "Google",
+    "url": "https://gemini.google.com/app",
+    "aliases": ["gemini", "google gemini"]
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "brandName": "Microsoft",
+    "url": "https://copilot.microsoft.com/",
+    "desktopDownloadUrl": "https://copilot.com/",
+    "desktopExecutableNames": ["Copilot.exe"],
+    "aliases": ["copilot", "microsoft copilot"]
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "brandName": "Perplexity",
+    "url": "https://www.perplexity.ai/",
+    "aliases": ["perplexity"]
+  },
+  {
+    "id": "mistral-le-chat",
+    "name": "Mistral Le Chat",
+    "brandName": "Mistral AI",
+    "url": "https://chat.mistral.ai/chat",
+    "aliases": ["mistral", "mistral le chat", "le chat"]
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "brandName": "DeepSeek",
+    "url": "https://chat.deepseek.com/",
+    "desktopDownloadUrl": "https://www.deepseek.com/download",
+    "desktopExecutableNames": ["DeepSeek.exe"],
+    "aliases": ["deepseek", "deep seek"]
+  },
+  {
+    "id": "github-copilot",
+    "name": "GitHub Copilot",
+    "brandName": "GitHub",
+    "url": "https://github.com/copilot",
+    "aliases": ["github", "github copilot"]
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+release/
+dist/
+dist-web/
+npm-debug.log*
+.env
+.env.*
+!.env.example

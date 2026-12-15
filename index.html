@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>Portail IA</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="project-transfer.js" defer></script>
+    <script src="assistant-recommendations.js" defer></script>
+    <script src="guided-journeys.js" defer></script>
+    <script src="web-preview.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="16" stroke="rgba(255,255,255,.42)" />
+              <path d="M13 29V19a7 7 0 0 1 14 0v10" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M17 29v-8a3 3 0 0 1 6 0v8" stroke="#9CF0DB" stroke-width="2" stroke-linecap="round" />
+              <circle cx="20" cy="13" r="1.5" fill="#FFC982" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span>Portail <strong>IA</strong></span>
+            <span class="brand-tagline">Votre atelier IA</span>
+          </span>
+        </div>
+        <div class="topbar-actions">
+          <details class="appearance-settings">
+            <summary aria-label="Personnaliser le thème">
+              <span class="appearance-icon" aria-hidden="true"></span>
+              <span class="appearance-label">Thème</span>
+            </summary>
+            <div class="appearance-popover">
+              <label for="appearance-mode">Apparence</label>
+              <select id="appearance-mode">
+                <option value="light">Clair</option>
+                <option value="dark">Sombre</option>
+                <option value="gradient">Dégradé personnalisé</option>
+              </select>
+              <div id="appearance-gradient-options" class="appearance-gradient-options" hidden>
+                <p>Réglez chaque couleur séparément</p>
+                <fieldset class="appearance-color-controls">
+                  <legend>Couleur 1</legend>
+                  <label for="appearance-gradient-start">Couleur</label>
+                  <input id="appearance-gradient-start" type="color" value="#e5ddff" />
+                  <label for="appearance-gradient-start-x">
+                    Position horizontale
+                    <output id="appearance-gradient-start-x-value" for="appearance-gradient-start-x">9%</output>
+                  </label>
+                  <input id="appearance-gradient-start-x" type="range" min="0" max="100" step="1" value="9" />
+                  <label for="appearance-gradient-start-y">
+                    Position verticale
+                    <output id="appearance-gradient-start-y-value" for="appearance-gradient-start-y">0%</output>
+                  </label>
+                  <input id="appearance-gradient-start-y" type="range" min="0" max="100" step="1" value="0" />
+                  <label for="appearance-gradient-start-intensity">
+                    Intensité
+                    <output id="appearance-gradient-start-intensity-value" for="appearance-gradient-start-intensity">65%</output>
+                  </label>
+                  <input id="appearance-gradient-start-intensity" type="range" min="0" max="100" step="1" value="65" />
+                </fieldset>
+                <fieldset class="appearance-color-controls">
+                  <legend>Couleur 2</legend>
+                  <label for="appearance-gradient-end">Couleur</label>
+                  <input id="appearance-gradient-end" type="color" value="#d9edff" />
+                  <label for="appearance-gradient-end-x">
+                    Position horizontale
+                    <output id="appearance-gradient-end-x-value" for="appearance-gradient-end-x">92%</output>
+                  </label>
+                  <input id="appearance-gradient-end-x" type="range" min="0" max="100" step="1" value="92" />
+                  <label for="appearance-gradient-end-y">
+                    Position verticale
+                    <output id="appearance-gradient-end-y-value" for="appearance-gradient-end-y">30%</output>
+                  </label>
+                  <input id="appearance-gradient-end-y" type="range" min="0" max="100" step="1" value="30" />
+                  <label for="appearance-gradient-end-intensity">
+                    Intensité
+                    <output id="appearance-gradient-end-intensity-value" for="appearance-gradient-end-intensity">65%</output>
+                  </label>
+                  <input id="appearance-gradient-end-intensity" type="range" min="0" max="100" step="1" value="65" />
+                </fieldset>
+              </div>
+              <p class="appearance-note">Ce choix reste enregistré sur cet appareil.</p>
+            </div>
+          </details>
+          <span class="local-badge"><span aria-hidden="true"></span> Votre espace personnel</span>
+        </div>
+      </header>
+
+      <p id="web-preview-notice" class="preview-notice" hidden>
+        Version web : vos raccourcis restent enregistrés dans ce navigateur. Les IA s’ouvrent dans de nouveaux onglets.
+      </p>
+
+      <div class="workspace-layout">
+        <nav id="section-nav" class="section-nav" aria-label="Navigation principale">
+          <div class="section-nav-panel">
+            <button
+              id="section-nav-toggle"
+              class="section-nav-toggle"
+              type="button"
+              aria-label="Épingler la navigation ouverte"
+              aria-pressed="false"
+              title="Épingler la navigation ouverte"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="section-nav-divider"></div>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="recommendations"
+              aria-current="page"
+              aria-label="Recommandations"
+              title="Recommandations"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" />
+                  <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Recommandations</span>
+                <span class="section-nav-description">Trouver une IA pour sa tâche</span>
+              </span>
+            </button>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="journeys"
+              aria-label="Parcours guidés"
+              title="Parcours guidés"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="7" cy="7" r="2.5" />
+                  <circle cx="17" cy="17" r="2.5" />
+                  <path d="M9.5 7H14a3 3 0 0 1 3 3v4.5M14.5 17H10a3 3 0 0 1-3-3v-4.5" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Parcours guidés</span>
+                <span class="section-nav-description">Démarrer avec un modèle</span>
+              </span>
+            </button>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="projects"
+              aria-label="Mes projets"
+              title="Mes projets"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10Z" />
+                  <path d="M3.5 10h17" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Mes projets</span>
+                <span class="section-nav-description">Contexte et documents</span>
+              </span>
+            </button>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="prompts"
+              aria-label="Modèles de prompts"
+              title="Modèles de prompts"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 3.75h8l4 4v12.5H6A1.75 1.75 0 0 1 4.25 18.5v-13A1.75 1.75 0 0 1 6 3.75Z" />
+                  <path d="M14 4v4h4M8 12h6M8 15.5h6" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Modèles de prompts</span>
+                <span class="section-nav-description">Consignes réutilisables</span>
+              </span>
+            </button>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="services"
+              aria-label="Mes assistants"
+              title="Mes assistants"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="7" width="16" height="13" rx="3" />
+                  <path d="M9 12h.01M15 12h.01M9 16h6M12 3v4M3 12H2m20 0h-1" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Mes assistants</span>
+                <span class="section-nav-description">Ouvrir les IA enregistrées</span>
+              </span>
+            </button>
+            <button
+              class="section-nav-item"
+              type="button"
+              data-nav-target="add"
+              aria-label="Ajouter une IA"
+              title="Ajouter une IA"
+            >
+              <span class="section-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 8v8M8 12h8" />
+                </svg>
+              </span>
+              <span class="section-nav-copy">
+                <span class="section-nav-title">Ajouter une IA</span>
+                <span class="section-nav-description">Étendre votre collection</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="workspace-content">
+          <div id="page-recommendations" class="page-view" data-page-section="recommendations">
+            <section class="welcome" aria-labelledby="welcome-title">
+              <div class="welcome-copy-block">
+                <p class="eyebrow"><span class="welcome-kicker-dot" aria-hidden="true"></span> L’ATELIER PORTAIL IA</p>
+                <h1 id="welcome-title">Un seul espace.<br /><span>Vos idées en mouvement.</span></h1>
+                <p class="welcome-copy">
+                  Retrouvez vos assistants, préparez votre contexte et avancez sur vos projets. Vous gardez la main sur ce que vous partagez.
+                </p>
+              </div>
+              <div class="welcome-visual" aria-hidden="true">
+                <span class="portal-ring portal-ring-outer"></span>
+                <span class="portal-ring portal-ring-middle"></span>
+                <span class="portal-ring portal-ring-inner"></span>
+                <span class="portal-core">IA</span>
+                <span class="portal-node portal-node-one"></span>
+                <span class="portal-node portal-node-two"></span>
+                <span class="portal-node portal-node-three"></span>
+              </div>
+            </section>
+
+            <section class="resume-section" aria-labelledby="resume-title">
+              <div class="section-heading">
+                <div>
+                  <h2 id="resume-title">
+                    <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M20 11a8 8 0 1 1-2.34-5.66M20 4v6h-6" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>Reprendre mon activité</span>
+                  </h2>
+                  <p>Retrouvez vos projets récents et poursuivez là où vous en étiez.</p>
+                </div>
+              </div>
+              <div id="resume-project-grid" class="resume-project-grid"></div>
+              <details class="activity-panel">
+                <summary>Activité récente sur cet appareil</summary>
+                <div id="recent-activity-list" class="recent-activity-list"></div>
+                <p class="activity-privacy-note">Seules les actions sont listées. Aucun échange avec les IA n’est enregistré.</p>
+              </details>
+            </section>
+
+            <section class="recommendation-section" aria-labelledby="recommendation-title">
+              <div class="section-heading">
+                <div>
+                  <h2 id="recommendation-title">
+                    <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" />
+                      <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+                    </svg>
+                    <span>Quel assistant essayer pour cette tâche ?</span>
+                  </h2>
+                  <p>Choisissez un besoin pour découvrir des pistes et ouvrir l’assistant.</p>
+                </div>
+              </div>
+              <label class="recommendation-task-label" for="recommendation-task">
+                Votre tâche
+                <select id="recommendation-task">
+                  <option value="writing">Rédiger ou améliorer un texte</option>
+                  <option value="research">Rechercher un sujet avec des sources</option>
+                  <option value="coding">Écrire ou comprendre du code</option>
+                  <option value="learning">Apprendre ou comprendre un sujet</option>
+                  <option value="analysis">Analyser ou résumer un contenu</option>
+                  <option value="ideation">Trouver des idées</option>
+                </select>
+              </label>
+              <div id="assistant-recommendations" class="recommendation-grid" aria-live="polite"></div>
+              <p class="recommendation-note">
+                Ce sont des suggestions de départ, pas un classement objectif. Les fonctions varient selon le compte et l’abonnement.
+                Aucune tâche ni aucun document n’est transmis à l’ouverture.
+              </p>
+              <p id="recommendation-message" class="form-message" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <section class="journeys-section" data-page-section="journeys" aria-labelledby="journeys-title" hidden>
+            <div class="section-heading">
+              <div>
+                <h2 id="journeys-title">
+                  <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="7" cy="7" r="2.5" />
+                    <circle cx="17" cy="17" r="2.5" />
+                    <path d="M9.5 7H14a3 3 0 0 1 3 3v4.5M14.5 17H10a3 3 0 0 1-3-3v-4.5" />
+                  </svg>
+                  <span>Démarrer avec un parcours guidé</span>
+                </h2>
+                <p>Choisissez un objectif : un projet et son modèle de prompt seront préparés sur cet appareil.</p>
+              </div>
+            </div>
+            <div id="guided-journey-grid" class="journey-grid"></div>
+            <details class="custom-journey-panel">
+              <summary>Créer mon propre parcours</summary>
+              <form id="custom-journey-form" class="custom-journey-form">
+                <label>
+                  <span>Nom du parcours</span>
+                  <input id="custom-journey-title" type="text" maxlength="60" required placeholder="Ex. Préparer un déménagement" />
+                </label>
+                <label>
+                  <span>Catégorie</span>
+                  <input id="custom-journey-category" type="text" maxlength="40" placeholder="Ex. Personnel, Travail" />
+                </label>
+                <label class="custom-journey-wide">
+                  <span>Objectif du projet</span>
+                  <textarea id="custom-journey-purpose" maxlength="500" rows="2" required placeholder="Que souhaitez-vous accomplir ?"></textarea>
+                </label>
+                <label class="custom-journey-wide">
+                  <span>Consignes de départ</span>
+                  <textarea id="custom-journey-instructions" maxlength="6000" rows="3" placeholder="Quelles informations et précautions doivent guider le projet ?"></textarea>
+                </label>
+                <label>
+                  <span>Nom du modèle de prompt</span>
+                  <input id="custom-journey-prompt-name" type="text" maxlength="60" required />
+                </label>
+                <label>
+                  <span>Type de tâche</span>
+                  <select id="custom-journey-task">
+                    <option value="writing">Rédaction</option>
+                    <option value="research">Recherche</option>
+                    <option value="coding">Code</option>
+                    <option value="learning">Apprentissage</option>
+                    <option value="analysis">Analyse</option>
+                    <option value="ideation">Idées</option>
+                  </select>
+                </label>
+                <label class="custom-journey-wide">
+                  <span>Prompt de départ</span>
+                  <textarea id="custom-journey-prompt" maxlength="5000" rows="5" required placeholder="Décrivez comment l’assistant doit vous aider."></textarea>
+                </label>
+                <label>
+                  <span>Assistant suggéré (facultatif)</span>
+                  <select id="custom-journey-provider">
+                    <option value="">Laisser le choix ouvert</option>
+                  </select>
+                </label>
+                <button class="add-button custom-journey-wide" type="submit">Enregistrer mon parcours sur cet appareil</button>
+                <p id="custom-journey-message" class="form-message custom-journey-wide" role="status" aria-live="polite"></p>
+              </form>
+            </details>
+            <p class="journey-note">
+              Vous pourrez modifier le projet et le prompt avant de les utiliser. Rien n’est envoyé à une IA.
+            </p>
+            <p id="guided-journey-message" class="form-message" role="status" aria-live="polite"></p>
+          </section>
+
+      <section class="projects-section" data-page-section="projects" aria-labelledby="projects-title" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="projects-title">
+              <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10Z" />
+                <path d="M3.5 10h17" />
+              </svg>
+              <span>Mes projets</span>
+            </h2>
+            <p>Gardez vos objectifs, consignes et notes ensemble sur cet appareil.</p>
+          </div>
+          <span id="project-count" class="service-count" aria-live="polite"></span>
+        </div>
+        <div class="project-workspace">
+          <div class="project-sidebar">
+            <form id="project-create-form" class="project-create-form">
+              <label for="new-project-name">Nom du projet</label>
+              <div class="project-create-row">
+                <input id="new-project-name" type="text" maxlength="60" placeholder="Ex. Mon entreprise" required />
+                <button class="add-button" type="submit">Créer</button>
+              </div>
+            </form>
+            <p class="project-transfer-help">
+              Les exports contiennent le projet et ses documents, jamais les sessions ni les connexions aux IA.
+            </p>
+            <button id="project-import" class="web-button" type="button">Importer un projet</button>
+            <label class="project-search-label" for="project-search">
+              Rechercher
+              <input id="project-search" type="search" placeholder="Nom, catégorie, contenu…" />
+            </label>
+            <label class="project-filter-label" for="project-filter">
+              Afficher
+              <select id="project-filter">
+                <option value="active">Projets actifs</option>
+                <option value="archived">Projets archivés</option>
+                <option value="all">Tous les projets</option>
+              </select>
+            </label>
+            <div id="project-list" class="project-list"></div>
+          </div>
+          <div class="project-editor-shell">
+            <p id="project-empty" class="project-empty">
+              Créez un projet pour rassembler son objectif, ses consignes et vos notes.
+            </p>
+            <form id="project-editor" class="project-editor" hidden>
+              <label>
+                <span>Nom du projet</span>
+                <input id="project-name" type="text" maxlength="60" required />
+              </label>
+              <label>
+                <span>Catégorie</span>
+                <input id="project-category" type="text" maxlength="40" placeholder="Ex. Travail, Personnel, Formation" />
+              </label>
+              <label>
+                <span>Objectif</span>
+                <textarea id="project-purpose" maxlength="500" rows="2" placeholder="Que souhaitez-vous accomplir ?"></textarea>
+              </label>
+              <label>
+                <span>Contexte et consignes pour l’IA</span>
+                <textarea id="project-instructions" maxlength="6000" rows="5" placeholder="Ajoutez les informations utiles et les consignes à réutiliser."></textarea>
+              </label>
+              <label>
+                <span>Mes notes</span>
+                <textarea id="project-notes" maxlength="12000" rows="5" placeholder="Vos notes personnelles restent enregistrées sur cet appareil."></textarea>
+              </label>
+              <fieldset class="project-documents">
+                <legend>Documents locaux</legend>
+                <p>Fichiers TXT, MD ou CSV de 100 Ko maximum. Ils sont ajoutés sans être inclus ; cochez ceux à copier avec le contexte.</p>
+                <button id="project-add-documents" class="web-button" type="button">Ajouter des documents</button>
+                <div id="project-document-list" class="project-document-list"></div>
+              </fieldset>
+              <div class="project-editor-actions">
+                <button class="add-button" type="submit">Enregistrer</button>
+                <button id="project-export" class="web-button" type="button">Exporter le projet</button>
+                <button id="project-archive" class="project-archive-button" type="button">Archiver</button>
+                <button id="project-restore" class="project-restore-button" type="button">Restaurer</button>
+                <button id="project-delete" class="project-delete-button" type="button">Supprimer le projet</button>
+              </div>
+              <fieldset class="project-ai-tools">
+                <legend>Continuer avec une IA</legend>
+                <p>Le contexte reste ici. Copiez-le, puis collez-le vous-même dans l’IA ; rien n’est transmis automatiquement.</p>
+                <p class="project-local-settings-note">L’assistant et le modèle choisis sont conservés avec ce projet sur cet appareil.</p>
+                <label for="project-prompt-template">Modèle de prompt</label>
+                <select id="project-prompt-template">
+                  <option value="">Choisir un modèle…</option>
+                </select>
+                <div class="project-ai-actions">
+                  <button id="project-preview-prompt" class="web-button" type="button">Prévisualiser le prompt</button>
+                  <button id="project-preview-context-prompt" class="web-button" type="button">Prévisualiser contexte + prompt</button>
+                </div>
+                <label for="project-provider">Assistant</label>
+                <select id="project-provider">
+                  <option value="">Choisir une IA…</option>
+                </select>
+                <div class="project-ai-actions">
+                  <button id="project-preview-context" class="web-button" type="button">Prévisualiser le contexte</button>
+                  <button id="project-open-ai" class="web-button" type="button">Ouvrir l’IA</button>
+                  <button id="project-open-browser" class="web-button" type="button">Ouvrir dans le navigateur</button>
+                </div>
+                <div class="project-share-preview">
+                  <p id="project-preview-info" class="project-preview-info">La prévisualisation reste locale. Rien n’est copié ni transmis à cette étape.</p>
+                  <textarea id="project-share-preview" rows="8" readonly hidden aria-label="Prévisualisation du texte à partager avec l’assistant"></textarea>
+                  <div class="project-preview-footer">
+                    <span id="project-preview-length"></span>
+                    <button id="project-copy-preview" class="add-button" type="button" disabled>Copier le texte affiché</button>
+                  </div>
+                </div>
+                <textarea id="clipboard-fallback" class="clipboard-fallback" rows="5" readonly hidden aria-label="Texte à copier manuellement"></textarea>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+        <p id="project-message" class="form-message" role="status" aria-live="polite"></p>
+        <p id="project-ai-message" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="prompts-section" data-page-section="prompts" aria-labelledby="prompts-title" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="prompts-title">
+              <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 3.75h8l4 4v12.5H6A1.75 1.75 0 0 1 4.25 18.5v-13A1.75 1.75 0 0 1 6 3.75Z" />
+                <path d="M14 4v4h4M8 12h6M8 15.5h6" />
+              </svg>
+              <span>Mes modèles de prompts</span>
+            </h2>
+            <p>Enregistrez des consignes réutilisables, uniquement sur cet appareil.</p>
+          </div>
+          <span id="prompt-count" class="service-count" aria-live="polite"></span>
+        </div>
+        <div class="prompt-library">
+          <div class="prompt-list-panel">
+            <button id="prompt-new" class="add-button prompt-new-button" type="button">+ Nouveau modèle</button>
+            <div id="prompt-template-list" class="prompt-template-list"></div>
+          </div>
+          <div class="prompt-editor-shell">
+            <p id="prompt-empty" class="project-empty">
+              Créez un modèle pour réutiliser vos consignes dans différents projets.
+            </p>
+            <form id="prompt-editor" class="prompt-editor" hidden>
+              <label>
+                <span>Nom du modèle</span>
+                <input id="prompt-template-name" type="text" maxlength="60" required />
+              </label>
+              <label>
+                <span>Consigne</span>
+                <textarea id="prompt-template-content" maxlength="5000" rows="8" required placeholder="Ex. Aide-moi à structurer une réponse claire et concrète."></textarea>
+              </label>
+              <p class="prompt-placeholder-help">
+                Variables disponibles : <code>{{projet}}</code>, <code>{{categorie}}</code>,
+                <code>{{objectif}}</code>, <code>{{contexte}}</code> et <code>{{notes}}</code>.
+                Ajoutez <code>{{documents}}</code> pour insérer les documents cochés.
+              </p>
+              <div class="project-editor-actions">
+                <button class="add-button" type="submit">Enregistrer le modèle</button>
+                <button id="prompt-delete" class="project-delete-button" type="button">Supprimer le modèle</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p id="prompt-message" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="services-section" data-page-section="services" aria-labelledby="services-title" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="services-title">
+              <svg class="section-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="7" width="16" height="13" rx="3" />
+                <path d="M9 12h.01M15 12h.01M9 16h6M12 3v4M3 12H2m20 0h-1" />
+              </svg>
+              <span>Mes assistants</span>
+            </h2>
+            <p>Votre collection, qui grandit avec vous.</p>
+          </div>
+          <span id="service-count" class="service-count" aria-live="polite"></span>
+        </div>
+        <div id="service-grid" class="service-grid"></div>
+        <p id="app-message" class="app-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="add-section" data-page-section="add" aria-labelledby="add-title" hidden>
+        <div class="add-heading">
+          <span class="add-icon" aria-hidden="true">+</span>
+          <div>
+            <h2 id="add-title">Ajouter une IA</h2>
+            <p>Choisissez une IA du catalogue ou ajoutez un nom et un lien HTTPS. Certaines proposent aussi une application Windows.</p>
+          </div>
+        </div>
+        <form id="add-form" class="add-form">
+          <label>
+            <span>Catalogue d’IA</span>
+            <select id="catalog-provider" name="catalog-provider">
+              <option value="">Choisir une IA…</option>
+            </select>
+          </label>
+          <label>
+            <span>Nom de l’IA</span>
+            <input
+              id="service-name"
+              name="name"
+              type="text"
+              maxlength="40"
+              placeholder="Ex. ChatGPT"
+              required
+            />
+          </label>
+          <label>
+            <span>Adresse du site</span>
+            <input
+              id="service-url"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="Optionnelle pour une IA du catalogue"
+              aria-describedby="url-help"
+            />
+          </label>
+          <button class="add-button" type="submit" disabled>Ajouter à mon portail</button>
+        </form>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        <p id="url-help" class="form-message">Le nom suffit pour une IA du catalogue. Sinon, indiquez une URL HTTPS sans mot de passe ni paramètre de connexion.</p>
+      </section>
+
+      <footer>
+        Les identifiants restent sur les sites des fournisseurs. Ce portail enregistre uniquement vos raccourcis sur cet appareil.
+      </footer>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

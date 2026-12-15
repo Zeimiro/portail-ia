@@ -1,0 +1,57 @@
+{
+  "name": "portail-ia",
+  "version": "1.0.18",
+  "description": "Un portail Windows pour retrouver rapidement ses assistants IA.",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "web": "node scripts/web-preview-server.cjs",
+    "build:web": "node scripts/build-web-site.cjs",
+    "dist": "electron-builder --win nsis --publish never",
+    "postdist": "node scripts/archive-release.cjs",
+    "release:next": "node scripts/release-next.cjs",
+    "test": "node --test test"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "fr.portailia.desktop",
+    "productName": "Portail IA",
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "providers.json",
+      "desktop-app-discovery.cjs",
+      "appearance-store.cjs",
+      "project-store.cjs",
+      "project-transfer.js",
+      "prompt-templates-store.cjs",
+      "activity-store.cjs",
+      "custom-journeys-store.cjs",
+      "services-store.cjs",
+      "assistant-recommendations.js",
+      "guided-journeys.js",
+      "index.html",
+      "renderer.js",
+      "web-preview.js",
+      "styles.css",
+      "assets",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
