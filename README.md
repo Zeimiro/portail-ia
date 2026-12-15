@@ -1,5 +1,7 @@
 # Portail IA
 
+Pour reprendre le projet dans une nouvelle session, lire d’abord [CONTEXTE.md](CONTEXTE.md). Les assistants de code qui chargent les instructions du dépôt sont également invités à le lire via `.github/copilot-instructions.md`.
+
 Portail pour Windows. L’application démarre sans assistant préajouté : l’utilisateur choisit les IA à ajouter. Le catalogue comprend Claude, ChatGPT, Gemini, Microsoft Copilot, GitHub Copilot, Perplexity, Mistral Le Chat et DeepSeek. Un fournisseur absent du catalogue peut être ajouté avec son URL HTTPS.
 
 ## Choisir un assistant selon la tâche

@@ -1,0 +1,1 @@
+Au début de chaque nouvelle session de travail sur ce dépôt, lire `CONTEXTE.md` avant d’analyser ou de modifier le projet. Vérifier ensuite les fichiers et l’état GitHub actuels, car le contexte peut être périmé. Respecter les choix de confidentialité, de stockage local et d’identité visuelle qui y sont documentés, puis tenir `CONTEXTE.md` à jour lorsque l’état du projet change.
